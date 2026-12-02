@@ -1559,11 +1559,15 @@ ultra_rates <- calc_rates(baseline_df, "Ultrasound Response")
 cat("\nUltrasound response rates by subtype:\n")
 print(ultra_rates)
 
-# Perform chi-square test
-tbl <- table(baseline_df$predicted_subtype, baseline_df$`Ultrasound Response`)
-pval <- chisq.test(tbl)$p.value
+# # Perform chi-square test
+# tbl <- table(baseline_df$predicted_subtype, baseline_df$`Ultrasound Response`)
+# pval <- chisq.test(tbl)$p.value
+# pval_text <- paste0("Global p = ", signif(pval, 3))
+
+pval <- ultra_res$p.value
 pval_text <- paste0("Global p = ", signif(pval, 3))
 
+                                          
 ## plot
 response_colors <- c(
   "Responder"     = "#0072B2",  # blue
@@ -1615,11 +1619,15 @@ ki67_rates <- calc_rates(baseline_df, "Ki67 Response")
 cat("\nKi67 response rates by subtype:\n")
 print(ki67_rates)
 
-# Perform chi-square test
-tbl <- table(baseline_df$predicted_subtype, baseline_df$`Ki67 Response`)
-pval <- chisq.test(tbl)$p.value
-pval_text <- paste0("Global p = ", signif(pval, 3))
+# # Perform chi-square test
+# tbl <- table(baseline_df$predicted_subtype, baseline_df$`Ki67 Response`)
+# pval <- chisq.test(tbl)$p.value
+# pval_text <- paste0("Global p = ", signif(pval, 3))
 
+# Use P value from the selected statistical test
+pval <- ki67_res$p.value
+pval_text <- paste0("Global p = ", signif(pval, 3))
+                                          
 ## plot
 
 ki67_colors <- c(
