@@ -819,7 +819,7 @@ text(x = rep(10, ncol(plot_legend_2) * 1), y = 17.5,
 
 
 ##################################################
-## Extended Data Fig. 10a  - Distribution of PAM50 subtypes across Spatial4HR+ 
+## Supplementary Fig. 10a  - Distribution of PAM50 subtypes across Spatial4HR+ 
 ## subtypes in the METABRIC cohort
 ##################################################
 
@@ -971,7 +971,7 @@ pairwise_survdiff(Surv(RFi_days, RFi_event) ~ predicted_subtype,
 
 
 ###########################
-# Extended Data Fig. 10b - xCell inferred cell-type composition across Spatial4HR+ in SCAN-B 
+# Supplementary Fig. 10b - xCell inferred cell-type composition across Spatial4HR+ in SCAN-B 
 ###########################
 
 scanb_big_meta <- readRDS("~/Desktop/final_scripts/00_data/scanb_big_meta.RDS")
@@ -1183,7 +1183,7 @@ text(x = rep(10, ncol(plot_legend_2) * 1), y = 17.5,
 
 
 ###########################
-# Extended Data Fig. 10c - Hallmark pathway activity across Spatial4HR+ subtypes in SCAN-B 
+# Supplementary Fig. 10c - Hallmark pathway activity across Spatial4HR+ subtypes in SCAN-B 
 ###########################
 
 library(qusage)
