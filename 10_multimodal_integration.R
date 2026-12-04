@@ -77,7 +77,7 @@ omicsList <- list(
 # --- Find Optimal Clusters ---
 optk.breast <- getClustNum(data = omicsList, try.N.clust = 2:8, scale = TRUE, fig.name = "CLUSTER NUMBER")
 # we choose 4 clusters
-# Extended Data Fig. 9a
+# Supplementary Fig. 9a
 
 # # --- Run Top 3 Best Methods ---
 # best.methods <- c("CIMLR", "MoCluster", "iClusterBayes")
@@ -1001,7 +1001,7 @@ basicForest(
 
 
 ####################################
-## Extended Data Fig. 9b - PAM50 alluvial plot
+## Supplementary Fig. 9b - PAM50 alluvial plot
 ####################################
 
 library(dplyr)
@@ -1080,7 +1080,7 @@ fisher_flow
 
 
 ####################################
-## Extended Data Fig. 9c - Age
+## Supplementary Fig. 9c - Age
 ####################################
 
 library(readxl)
@@ -1126,7 +1126,7 @@ p_age
 
 
 ####################################
-## Extended Data Fig. 9d - Tumor size (mm) 
+## Supplementary Fig. 9d - Tumor size (mm) 
 ####################################
 
 size_df <- ductal_meta %>% filter(!is.na(SIZE_MM), !is.na(ductal_subtype))
@@ -1164,7 +1164,7 @@ p_size
 
 
 ####################################
-# Extended Data Fig. 9e - Nodal status
+# Supplementary Fig. 9e - Nodal status
 ####################################
 
 ductal_meta$N_STATUS <- factor(ductal_meta$N_STATUS, levels = c("N0", "N+"))
@@ -1220,7 +1220,7 @@ p
 
 
 ####################################
-## Extended Data Fig. 9f - Grade
+## Supplementary Fig. 9f - Grade
 ####################################
 
 ductal_meta$GRADE <- factor(ductal_meta$GRADE, levels = c("1","2","3"))
@@ -1279,7 +1279,7 @@ p_grade
 ############################################################
 
 ############################################################
-## Extended Data Fig. 9g 
+## Supplementary Fig. 9g 
 ## Tumor pseudobulk: no enrichment of cell-cycle programs
 ############################################################
 
