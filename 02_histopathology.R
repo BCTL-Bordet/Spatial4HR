@@ -126,7 +126,7 @@ panel_bar
 
 
 ####################################
-## Extended Data Fig.2  – Prevalence of histopathological compartments across tumors.
+## Supplementary Fig.2  – Prevalence of histopathological compartments across tumors.
 ####################################
 
 annotations <- ductal_meta %>% dplyr::select(contains("_annotation"))
@@ -207,7 +207,7 @@ p
 
 
 ####################################
-## Extended Data Fig. 1 - Distribution of annotated histopathological compartments.
+## Supplementary Fig. 1 - Distribution of annotated histopathological compartments.
 ####################################
 
 # object_merged <- readRDS("~/Desktop/final_scripts/00_data/object_merged_final.RDS")
@@ -444,7 +444,7 @@ draw(ht)
 
 
 ####################################
-## Extended Data Fig. 3 – Associations between histology & clinical variables
+## Supplementary Fig. 3 – Associations between histology & clinical variables
 ####################################
 
 library(reshape2)
@@ -745,7 +745,7 @@ p
 
 
 ####################################
-## Extended Data Fig. 4 – Spot-level correlations between gene expression and histopathological annotations
+## Supplementary Fig. 4 – Spot-level correlations between gene expression and histopathological annotations
 ####################################
 
 library(Seurat)
@@ -1005,12 +1005,12 @@ close(con)
 
 saveRDS(
   df_plot,
-  file = file.path(out_dir, "ExtendedDataFig4_df_plot.rds")
+  file = file.path(out_dir, "SupplementaryFig4_df_plot.rds")
 )
 
 write.table(
   df_plot,
-  file = file.path(out_dir, "ExtendedDataFig4_df_plot.tsv"),
+  file = file.path(out_dir, "SupplementaryFig4_df_plot.tsv"),
   sep = "\t",
   quote = FALSE,
   row.names = FALSE
@@ -1019,12 +1019,12 @@ write.table(
 ## Save the genes used for text labels
 saveRDS(
   top_genes_to_label,
-  file = file.path(out_dir, "ExtendedDataFig4_top_genes_to_label.rds")
+  file = file.path(out_dir, "SupplementaryFig4_top_genes_to_label.rds")
 )
 
 write.table(
   top_genes_to_label,
-  file = file.path(out_dir, "ExtendedDataFig4_top_genes_to_label.tsv"),
+  file = file.path(out_dir, "SupplementaryFig4_top_genes_to_label.tsv"),
   sep = "\t",
   quote = FALSE,
   row.names = FALSE
@@ -1033,12 +1033,12 @@ write.table(
 ## Optional: also save the complete correlation matrix
 saveRDS(
   cor_results,
-  file = file.path(out_dir, "ExtendedDataFig4_cor_results.rds")
+  file = file.path(out_dir, "SupplementaryFig4_cor_results.rds")
 )
 
 write.table(
   cor_results,
-  file = file.path(out_dir, "ExtendedDataFig4_cor_results.tsv"),
+  file = file.path(out_dir, "SupplementaryFig4_cor_results.tsv"),
   sep = "\t",
   quote = FALSE,
   col.names = NA
