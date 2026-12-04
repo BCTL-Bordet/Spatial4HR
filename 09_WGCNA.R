@@ -155,7 +155,7 @@ plotDendroAndColors(sampleTree2, traitColors,
 # 2.a Automatic network construction and module detection
 #-----------------------------------------------------------------
 
-## Extended Data Fig. 8a
+## Supplementary Fig. 8a
 
 
 # 2 Automatic construction of the gene network and identification of modules
@@ -243,7 +243,7 @@ plotDendroAndColors(net$dendrograms[[1]], mergedColors[net$blockGenes[[1]]],
                     "Module colors",
                     dendroLabels = FALSE, hang = 0.03,
                     addGuide = TRUE, guideHang = 0.05)
-#  Extended Data Fig. 8c - Clustering dendrogram of genes, with dissimilarity based on topological overlap, 
+#  Supplementary Fig. 8c - Clustering dendrogram of genes, with dissimilarity based on topological overlap, 
 # together with assigned module colors.
 
 
@@ -365,7 +365,7 @@ colorer=colorRampPalette(rev(brewer.pal(11,"RdBu")))
 #visualise correlations between MEs in heatmap
 simpHeat(betMEcors,betMEpadj,colorer(11)) #correlation between modules
 
-# Extended Data Fig. 8d - Pairwise correlations between WGCNA module eigengenes
+# Supplementary Fig. 8d - Pairwise correlations between WGCNA module eigengenes
 
 
 ## Calculate correlations between Module Eigengenes and metadata
@@ -400,7 +400,7 @@ rownames(padj)=rownames(moduleTraitPvalue)
 padj.class=ifelse(padj<0.05,1,0)
 simpHeat(t(moduleTraitCor),t(padj.class),colorer(11))
 #ggsave("ME_trait_correlation_all.tiff")
-# Extended Data Fig. 8e - Associations between WGCNA module eigengenes and clinicopathologic variables.
+# Supplementary Fig. 8e - Associations between WGCNA module eigengenes and clinicopathologic variables.
 
 
 # write.csv(geneModuleMembership, file = "geneModuleMembership.txt")
@@ -949,7 +949,7 @@ pheatmap(cor_matrix,
          fontsize_number = 9,
          border_color = NA)
 # save 5.5x6
-## Extended Data Fig. 8f
+## Supplementary Fig. 8f
 
 
 
@@ -1554,7 +1554,7 @@ allForest(module_matrix,
 
 
 #############################################
-## Extended Data Fig. 8g - External validation of 
+## Supplementary Fig. 8g - External validation of 
 ## relapse-associated modules in the METABRIC cohort. 
 #############################################
 
@@ -1613,7 +1613,7 @@ allForest(metabric_meta[,c('M4', 'M14')],
 
 
 #############################################
-## Extended Data Fig. 8h - External validation of 
+## Supplementary Fig. 8h - External validation of 
 ## relapse-associated modules in the SCAN-B cohort. 
 #############################################
 
