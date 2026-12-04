@@ -1,7 +1,5 @@
 # 06_unsupervised_clustering.R
 
-# use the output from 01_preprocessing_import_filter_normalize_ST.R (all_markers)
-
 
 ###############################################################
 ## Fig 3 - Cluster analysis
@@ -27,11 +25,8 @@ library(parallel)
 # object_merged <- readRDS("~/Desktop/final_scripts/00_data/object_merged_final.RDS")
 ST_ubermeta <- object_merged@meta.data
 
-ST_ubermeta$seurat_clusters <- factor(ST_ubermeta$seurat_clusters + 1L,
+ST_ubermeta$seurat_clusters <- factor(ST_ubermeta$seurat_clusters,
                                       levels = 1:24)
-## updated cluster numbering 1-24 instead of 0-23
-
-
 
 root <- "~/Desktop/ductals_st_data/spaceranger/ST"
 annot_classes <- c(
@@ -153,9 +148,6 @@ MapLabels(
 
 
 
-
-
-
 ####################################
 ## Fig. 3d - Total spots per cluster and # of patients who have ≥5 spots in that cluster,
 ####################################
@@ -164,33 +156,32 @@ library(dplyr)
 library(ggplot2)
 library(tidyr)
 
-
-# ---- fixed cluster palette (0–23) ----
+# ---- fixed cluster palette (1–24) ----
 cluster_colors <- c(
-  "0"  = "#0072B2",  # blue
-  "1"  = "#E69F00",  # orange
-  "2"  = "#009E73",  # green
-  "3"  = "#D55E00",  # vermillion
-  "4"  = "#56B4E9",  # sky blue
-  "5"  = "#CC79A7",  # reddish purple
-  "6"  = "#F0E442",  # yellow
-  "7"  = "#000000",  # black
-  "8"  = "#9AD0F3",  # light sky
-  "9"  = "#0099CC",  # cyan-blue
-  "10" = "#7CAE00",  # lime green
-  "11" = "#C77CFF",  # violet
-  "12" = "#E41A1C",  # red
-  "13" = "#4DAF4A",  # green2
-  "14" = "#984EA3",  # purple2
-  "15" = "#FF7F00",  # orange2
-  "16" = "#A65628",  # brown
-  "17" = "#377EB8",  # blue2
-  "18" = "#F781BF",  # pink
-  "19" = "#999999",  # gray
-  "20" = "#1B9E77",  # teal
-  "21" = "#E6AB02",  # mustard
-  "22" = "#A6CEE3",  # pastel blue
-  "23" = "#B2DF8A"   # pastel green
+  "1"  = "#0072B2",  # blue
+  "2"  = "#E69F00",  # orange
+  "3"  = "#009E73",  # green
+  "4"  = "#D55E00",  # vermillion
+  "5"  = "#56B4E9",  # sky blue
+  "6"  = "#CC79A7",  # reddish purple
+  "7"  = "#F0E442",  # yellow
+  "8"  = "#000000",  # black
+  "9"  = "#9AD0F3",  # light sky
+  "10"  = "#0099CC",  # cyan-blue
+  "11" = "#7CAE00",  # lime green
+  "12" = "#C77CFF",  # violet
+  "13" = "#E41A1C",  # red
+  "14" = "#4DAF4A",  # green2
+  "15" = "#984EA3",  # purple2
+  "16" = "#FF7F00",  # orange2
+  "17" = "#A65628",  # brown
+  "18" = "#377EB8",  # blue2
+  "19" = "#F781BF",  # pink
+  "20" = "#999999",  # gray
+  "21" = "#1B9E77",  # teal
+  "22" = "#E6AB02",  # mustard
+  "23" = "#A6CEE3",  # pastel blue
+  "24" = "#B2DF8A"   # pastel green
 )
 
 ## 1) Per–patient-per–cluster spot counts
@@ -205,7 +196,7 @@ summary_df <- patient_cluster_counts %>%
     Total_Spots  = sum(spots),
     .groups = "drop"
   ) %>%
-  mutate(seurat_clusters = factor(seurat_clusters, levels = as.character(0:23)))
+  mutate(seurat_clusters = factor(seurat_clusters, levels = as.character(1:24)))
 
 ## 3) Dual-axis bar + points with fixed colors
 scale_factor <- max(summary_df$Total_Spots, na.rm = TRUE) /
@@ -247,16 +238,16 @@ summary_df <- patient_cluster_counts %>%
     Total_Spots  = sum(spots),
     .groups = "drop"
   ) %>%
-  mutate(seurat_clusters = factor(seurat_clusters, levels = as.character(0:23)))
+  mutate(seurat_clusters = factor(seurat_clusters, levels = as.character(1:24)))
 
 ## 3) Scale factor for dual axis
 scale_factor <- max(summary_df$Total_Spots, na.rm = TRUE) /
   max(summary_df$Patients_ge5, na.rm = TRUE)
 
-## Reverse cluster order: 0 at top, 23 at bottom
+## Reverse cluster order: 1 at top, 24 at bottom
 summary_df <- summary_df %>%
   mutate(seurat_clusters = factor(seurat_clusters,
-                                  levels = rev(as.character(0:23))))
+                                  levels = rev(as.character(1:24))))
 ## 4) Plot rotated
 p <- ggplot(summary_df, aes(x = seurat_clusters)) +
   geom_col(aes(y = Total_Spots, fill = seurat_clusters), width = 0.7) +
@@ -280,7 +271,6 @@ p
 
 
 
-
 ####################################
 ## Fig. 3g - Association between spatial cluster abundance and RFS
 ####################################
@@ -296,13 +286,13 @@ library(readxl)
 
 # object_merged <- readRDS("~/Desktop/final_scripts/00_data/object_merged_final.RDS")
 ST_ubermeta <- object_merged@meta.data
+ST_ubermeta$seurat_clusters <- factor(ST_ubermeta$seurat_clusters, levels = 1:24)
 head(ST_ubermeta)
 
 sum(is.na(ST_ubermeta$seurat_clusters))
 sum(is.na(ST_ubermeta$orig.ident))
 
-ductal_meta <- read.csv("~/Desktop/final_scripts/00_data/Spatial4HR_sample_metadata.txt", sep="")
-
+ductal_meta <- read.delim("~/Desktop/final_scripts/00_data/Spatial4HR_sample_metadata.txt")
 
 # Calculate the percentage of each cluster within each 'orig.ident'
 percentage_df <- ST_ubermeta %>%
@@ -337,13 +327,13 @@ ductal_meta$name <- as.factor(ductal_meta$name)
 percentage_df <- percentage_df[,-3]
 percentage_wide <- percentage_df %>%
   spread(key = seurat_clusters, value = percentage, fill = 0) %>%
-  rename_with(~paste0("cluster", .), -orig.ident)  # Rename clusters as cluster0, cluster1, ...
+  rename_with(~paste0("cluster", .), -orig.ident)  # Rename clusters as cluster1, cluster2, ...
 
 # Merge the reshaped percentage data with pseudobulk_meta
 merged_data <- ductal_meta %>%
   left_join(percentage_wide, by = c("name" = "orig.ident"))
 
-cluster_columns <- paste0("cluster", 0:23)
+cluster_columns <- paste0("cluster", 1:24)
 
 merged_data_ordered <- merged_data %>%
   dplyr::select(-starts_with("cluster"), all_of(cluster_columns), everything())
@@ -366,7 +356,10 @@ library(data.table)
 library(stringr)
 library(ggplot2)
 
-all_markers_res04 <- readRDS("~/Desktop/final_scripts/00_data/all_markers_res04.RDS")
+all_markers_res04 <- readxl::read_excel(
+  "~/Desktop/last_rev_nat_comm/upload/Dataset_S1.xlsx",
+  sheet = "Cluster_marker_genes"
+)
 
 filtered_markers <- all_markers_res04 %>% filter(abs(avg_log2FC) > 0, p_val_adj < 0.05)
 
@@ -378,7 +371,7 @@ cluster_marker_genes <- filtered_markers %>%
 cluster_marker_genes
 
 
-pathways.hallmark_0 <- gmtPathways("~/Desktop/final_scripts/00_data/h.all.v2023.2.Hs.symbols.gmt.txt") # hallmarks
+pathways.hallmark_0 <- gmtPathways("~/Desktop/final_scripts/00_data/h.all.v2023.2.Hs.symbols.gmt") # hallmarks
 pathways.hallmark = c(pathways.hallmark_0)
 
 pathways.hallmark %>%
@@ -389,9 +382,9 @@ pathways.hallmark %>%
 all_fgseaResTidy <- list()
 all_plots <- list()
 
-# Create a loop for clusters 0 through 23
-for (i in 0:23) {
-  cluster_data <- all_markers_res04[all_markers_res04$cluster == as.character(i), c(7,2)]
+# Create a loop for clusters 1 through 24
+for (i in 1:24) {
+  cluster_data <- all_markers_res04[all_markers_res04$cluster == as.character(i), c("gene", "avg_log2FC")]
   ranks <- deframe(cluster_data)
   
   set.seed(2)
@@ -468,7 +461,7 @@ fgsea_long <- rbindlist(
 ## 2) Clean & order factors --------------------------------------------------
 fgsea_long <- fgsea_long %>%
   mutate(
-    cluster = factor(cluster, levels = as.character(0:23)),
+    cluster = factor(cluster, levels = as.character(1:24)),
     pathway_clean = pathway %>%
       str_replace("^HALLMARK_", "") %>%
       str_replace_all("_", " "),
@@ -525,6 +518,7 @@ p_topN
 
 # object_merged <- readRDS("~/Desktop/final_scripts/00_data/object_merged_final.RDS")
 ST_ubermeta <- object_merged@meta.data
+ST_ubermeta$seurat_clusters <- factor(ST_ubermeta$seurat_clusters, levels = 1:24)
 
 library(dplyr)
 library(ggplot2)
@@ -542,7 +536,7 @@ percentage_df <- ST_ubermeta %>%
 # View the calculated percentages to ensure correctness
 print(percentage_df)
 
-core_clusters <- c("0", "1", "2", "3")
+core_clusters <- c("1", "2", "3", "4")
 
 # Calculate sum of core cluster percentages per patient
 core_cluster_summary <- percentage_df %>%
@@ -581,12 +575,12 @@ DimPlot(object_merged, group.by = "seurat_clusters", label = TRUE)
 
 cluster_annotation <- c()
 
-for (i in 0:(length(unique(ST_ubermeta$seurat_clusters))-1)) {
+for (i in 1:length(unique(ST_ubermeta$seurat_clusters))) {
   ST_ubermeta_cluster <- ST_ubermeta[ST_ubermeta$seurat_clusters == i,5:21]
   annotation <- colMeans(ST_ubermeta_cluster)
   cluster_annotation <- rbind(cluster_annotation,annotation)}
 
-rownames(cluster_annotation) <- paste0('cluster', 0:(length(unique(ST_ubermeta$seurat_clusters))-1))
+rownames(cluster_annotation) <- paste0('cluster', 1:length(unique(ST_ubermeta$seurat_clusters)))
 cluster_annotation <- as.data.frame(cluster_annotation)
 
 # Load necessary libraries
@@ -614,7 +608,7 @@ binded$col_vector
 col_vector = binded$col_vector
 
 cluster_annotation_long$cluster <- factor(cluster_annotation_long$cluster, 
-                                          levels = paste0("cluster", 0:23))
+                                          levels = paste0("cluster", 1:24))
 
 
 # Plot-specific palette: names lock each color to its feature
@@ -724,7 +718,7 @@ library(survminer)
 
 filtered_markers_pos <- all_markers_res04[all_markers_res04$avg_log2FC > 1, ]
 positive_cluster_genes <- split(filtered_markers_pos$gene, filtered_markers_pos$cluster)
-names(positive_cluster_genes) <- paste0('cluster_', unique(filtered_markers_pos$cluster))
+names(positive_cluster_genes) <- paste0('cluster_', names(positive_cluster_genes))
 
 counts_metabric <- read.delim("~/Desktop/bc_cox_model/2_metabric/counts_metabric.gct")
 counts_metabric <- counts_metabric[,-2]
@@ -740,7 +734,7 @@ metabric_meta <- cbind(data_clinical_patient, data_clinical_sample)
 colnames(counts_metabric) = sub("\\.", "-", colnames(counts_metabric))
 metabric_meta = metabric_meta[metabric_meta$PATIENT_ID %in% colnames(counts_metabric),]
 
-genesets_sig <- positive_cluster_genes[c(7,12,13,18)]
+genesets_sig <- positive_cluster_genes[c("cluster_7", "cluster_12", "cluster_13", "cluster_18")]
 
 
 
@@ -782,7 +776,7 @@ allForest(metabric_meta[,c(38:41)],
 
 filtered_markers_pos <- all_markers_res04[all_markers_res04$avg_log2FC > 1, ]
 positive_cluster_genes <- split(filtered_markers_pos$gene, filtered_markers_pos$cluster)
-names(positive_cluster_genes) <- paste0('cluster_', unique(filtered_markers_pos$cluster))
+names(positive_cluster_genes) <- paste0('cluster_', names(positive_cluster_genes))
 
 counts_scanb <- read.delim("~/Desktop/bc_cox_model/3_scanb/counts_scanb.gct")
 counts_scanb <- counts_scanb[,-2]
@@ -796,7 +790,7 @@ clin_all_scanb <- read_excel("~/Desktop/bc_cox_model/3_scanb/Supplementary Data 
 clin_filtered <- clin_all_scanb %>% 
   filter(GEX.assay %in% colnames(counts_scanb))
 
-genesets_sig <- positive_cluster_genes[c(7,12,13,18)]
+genesets_sig <- positive_cluster_genes[c("cluster_7", "cluster_12", "cluster_13", "cluster_18")]
 
 # Create the GSVAParams object for the "gsva" method
 params <- gsvaParam(as.matrix(counts_scanb),  
@@ -852,7 +846,7 @@ allForest(scanb_big_meta[,c(88:91)],
 
 
 ####################################
-## Extended Data Fig.7 - Cell-type associations with ST clusters (bubbleplot)
+## Supplementary Data Fig.7 - Cell-type associations with ST clusters (bubbleplot)
 ####################################
 
 # cluster column
