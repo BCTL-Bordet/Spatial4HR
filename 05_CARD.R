@@ -247,7 +247,7 @@ for (i in 1:length(list_objects_ductals)) {
 
 
 ####################################
-## Extended Data Fig. 5 – Correlation Heatmap of Cell-Type Proportions Across ST Spots
+## Supplementary Fig. 5 – Correlation Heatmap of Cell-Type Proportions Across ST Spots
 ####################################
 
 library(ComplexHeatmap)
