@@ -6,7 +6,7 @@
 ###############################################################
 
 ####################################
-## Fig. 3a - Spatial distribution of cluster identities across the tissue
+## Fig. 3a,b - Spatial distribution of cluster identities across the tissue
 ####################################
 
 library(Seurat)
@@ -846,7 +846,7 @@ allForest(scanb_big_meta[,c(88:91)],
 
 
 ####################################
-## Supplementary Data Fig.7 - Cell-type associations with ST clusters (bubbleplot)
+## Supplementary Fig.7 - Cell-type associations with ST clusters (bubbleplot)
 ####################################
 
 # cluster column
