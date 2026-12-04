@@ -410,3 +410,131 @@ if (!length(stromal_sigs)) {
   dev.off()
 }
 
+
+############################################################
+## Supplementary Fig. 10a - Median-defined GGI groups
+############################################################
+
+score_ggi <- ggi_calc$score
+
+ggi_df <- data.frame(
+  name = names(score_ggi),
+  GGI = as.numeric(score_ggi)
+)
+
+ggi_median <- median(ggi_df$GGI, na.rm = TRUE)
+
+ggi_df <- ggi_df %>%
+  mutate(
+    GGI_group = ifelse(
+      GGI <= ggi_median,
+      "Low",
+      "High"
+    )
+  )
+
+# Check cutoff and group sizes
+ggi_median
+table(ggi_df$GGI_group)
+
+library(dplyr)
+library(survival)
+library(survminer)
+
+ggi_low_surv <- ductal_meta %>%
+  inner_join(ggi_df, by = "name") %>%
+  filter(
+    GGI_group == "Low",
+    ductal_subtype %in% c("EnR", "SF")
+  ) %>%
+  mutate(
+    ductal_subtype = factor(
+      ductal_subtype,
+      levels = c("EnR", "SF")
+    )
+  )
+
+# Check sample numbers
+table(ggi_low_surv$ductal_subtype)
+
+# Check events
+table(
+  ggi_low_surv$ductal_subtype,
+  ggi_low_surv$status
+)
+
+# Kaplan-Meier
+fit_ggi_low <- survfit(
+  Surv(time / 365.25, status) ~ ductal_subtype,
+  data = ggi_low_surv
+)
+
+p_ggi_low <- ggsurvplot(
+  fit_ggi_low,
+  data = ggi_low_surv,
+  risk.table = TRUE,
+  risk.table.height = 0.3,
+  risk.table.y.text = TRUE,
+  risk.table.y.text.col = TRUE,
+  pval = TRUE,
+  conf.int = FALSE,
+  xlab = "Time (years)",
+  ylab = "Relapse-free survival probability",
+  legend.title = "Spatial4HR+ subtype\n(GGI-low, median-defined)",
+  legend.labs = c("EnR", "SF"),
+  palette = c(
+    "EnR" = "#8CBF40",
+    "SF"  = "#E46B71"
+  ),
+  break.time.by = 3,
+  ggtheme = theme_classic(base_size = 12)
+)
+
+print(p_ggi_low)
+
+
+############################################################
+## Supplementary Fig. 10b - PAM50 Luminal A: EnR vs SF
+############################################################
+
+luma_surv <- ductal_meta %>%
+  filter(
+    pam50 == "LumA",
+    ductal_subtype %in% c("EnR", "SF")
+  ) %>%
+  mutate(
+    ductal_subtype = factor(
+      ductal_subtype,
+      levels = c("EnR", "SF")
+    )
+  )
+
+table(luma_surv$ductal_subtype)
+
+fit_luma <- survfit(
+  Surv(time / 365.25, status) ~ ductal_subtype,
+  data = luma_surv
+)
+
+p_luma <- ggsurvplot(
+  fit_luma,
+  data = luma_surv,
+  risk.table = TRUE,
+  risk.table.height = 0.3,
+  risk.table.y.text = TRUE,
+  risk.table.y.text.col = TRUE,
+  pval = TRUE,
+  conf.int = FALSE,
+  xlab = "Time (years)",
+  ylab = "Relapse-free survival probability",
+  legend.title = "Spatial4HR+ subtype\n(PAM50 Luminal A)",
+  legend.labs = c("EnR", "SF"),
+  palette = c(
+    "EnR" = "#8CBF40",
+    "SF" = "#E46B71"
+  ),
+  break.time.by = 3,
+  ggtheme = theme_classic(base_size = 12)
+)
+
+print(p_luma)
