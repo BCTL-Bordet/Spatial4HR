@@ -194,7 +194,7 @@ for (i in seq_along(feat_list)) {
 
 
 ####################################
-## Extended Data Fig.6 - Visualizing the amount of spots in a dot plot
+## Supplementary Data Fig.6 - Visualizing the amount of spots in a dot plot
 ####################################
 
 # object_merged <- readRDS("~/Desktop/final_scripts/00_data/object_merged_final.RDS")
